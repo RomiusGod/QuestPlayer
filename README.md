@@ -24,7 +24,7 @@ The current version and its APK live on the releases page: **[latest release](ht
 
 ## Что нового в 1.1 / What's new in 1.1
 
-- **Z-machine** — `.z3`–`.z8` и `.zblorb` рядом с Glulx: тот же стек, на котором работают Parchment и Lectrote. Одна и та же игра в `.z3` и в `.zblorb` считается одной игрой — сохранения и настройки у них общие.
+- **Z-machine** — `.z3`–`.z8`(кроме z6) и `.zblorb` рядом с Glulx: тот же стек, на котором работают Parchment и Lectrote. Одна и та же игра в `.z3` и в `.zblorb` считается одной игрой — сохранения и настройки у них общие.
 - **Обратный перевод** — строку ввода можно набирать на языке перевода: перед отправкой видно, как команда уйдёт в игру, любое слово заменяется тапом или строка переписывается целиком. Если слова нет в словаре игры, строка об этом скажет.
 - **Язык игры вручную** — в карточке игры появился выбор языка с подписью «Язык»: 23 языка и «Авто». Пригодится, когда определитель ошибся; выбор применяется сразу, в том числе к открытой игре.
 - **Японский и китайский интерфейс** — в настройках теперь четыре языка: русский, английский, японский, китайский. Язык перевода — по-прежнему отдельная настройка, в ней 19 языков.
@@ -34,7 +34,7 @@ The current version and its APK live on the releases page: **[latest release](ht
 
 Ставится поверх 1.0.x: настройки, сохранения и данные игр остаются на месте. APK и полный список изменений — в заметках к выпуску.
 
-- **Z-machine** — `.z3`–`.z8` and `.zblorb` alongside Glulx: the same stack Parchment and Lectrote run on. The same game as `.z3` and as `.zblorb` counts as one game — saves and settings are shared.
+- **Z-machine** — `.z3`–`.z8`(except z6) and `.zblorb` alongside Glulx: the same stack Parchment and Lectrote run on. The same game as `.z3` and as `.zblorb` counts as one game — saves and settings are shared.
 - **Reverse translation** — the input line accepts the translation language: before sending you see how the command will go to the game, any word is swapped with a tap or the whole line rewritten. If a word isn't in the game's dictionary, the line says so.
 - **Game language by hand** — each game card now has a language picker labelled "Lang": 23 languages plus "Auto". Useful when detection gets it wrong; the choice applies at once, including to the open game.
 - **Japanese and Chinese UI** — settings now offer four languages: Russian, English, Japanese, Chinese. The translation language is still a separate setting, with 19 languages.
