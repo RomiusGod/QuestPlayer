@@ -22,39 +22,25 @@ I built this when I wanted to play a big Glulx game on my phone and no player wo
 
 The current version and its APK live on the releases page: **[latest release](https://github.com/RomiusGod/QuestPlayer/releases/latest)**. The same page is the catalogue of every release, each with its own APK and notes; older versions stay in place — [all releases](https://github.com/RomiusGod/QuestPlayer/releases).
 
-## Что нового в 1.1 / What's new in 1.1
+## Что нового в 1.2 / What's new in 1.2
 
-- **Z-machine** — `.z3`–`.z8`(кроме z6) и `.zblorb` рядом с Glulx: тот же стек, на котором работают Parchment и Lectrote. Одна и та же игра в `.z3` и в `.zblorb` считается одной игрой — сохранения и настройки у них общие.
-- **Обратный перевод** — строку ввода можно набирать на языке перевода: перед отправкой видно, как команда уйдёт в игру, любое слово заменяется тапом или строка переписывается целиком. Если слова нет в словаре игры, строка об этом скажет.
-- **Язык игры вручную** — в карточке игры появился выбор языка с подписью «Язык»: 23 языка и «Авто». Пригодится, когда определитель ошибся; выбор применяется сразу, в том числе к открытой игре.
-- **Японский и китайский интерфейс** — в настройках теперь четыре языка: русский, английский, японский, китайский. Язык перевода — по-прежнему отдельная настройка, в ней 19 языков.
-- **Настройки по вкладкам** — «Опции» и «Данные игр»: карточки игр больше не мешают настройкам, а заголовок панели показывает, где вы находитесь.
+- **TADS** — `.t3` и `.gam`: интерпретатор TADS 3.1.3 на WebAssembly. Большие TADS-игры с ресурсами открываются так же, как Glulx.
+- **Hugo** — `.hex`: Hugo 3.1.06 на WebAssembly; статус-строка, картинки и звук идут через тот же Glk.
+- **ADRIFT 4** — `.taf`: Scare 1.3.10. Игры версий 3.80–4.00 запускаются, а для ADRIFT 5 плеер честно пишет, что формат пока не поддержан, вместо пустого экрана.
+- **Определение формата** — по расширению и сигнатуре файла, поэтому переименованный файл всё равно открывается правильным движком. Движок грузится только когда нужен: APK не запускает пять интерпретаторов сразу.
 
-Плюс исправления по всему плееру — загрузка и её отмена, строка ввода с клавиатурой, сохранения, панель настроек.
+Всё из 1.1 на месте: Z-machine (`.z3`–`.z8`, кроме z6, и `.zblorb`), обратный перевод команд, ручной выбор языка игры, четыре языка интерфейса, настройки по вкладкам.
 
-Ставится поверх 1.0.x: настройки, сохранения и данные игр остаются на месте. APK и полный список изменений — в заметках к выпуску.
+Ставится поверх 1.1.x: настройки, сохранения и данные игр остаются на месте. APK и полный список изменений — в заметках к выпуску.
 
-- **Z-machine** — `.z3`–`.z8`(except z6) and `.zblorb` alongside Glulx: the same stack Parchment and Lectrote run on. The same game as `.z3` and as `.zblorb` counts as one game — saves and settings are shared.
-- **Reverse translation** — the input line accepts the translation language: before sending you see how the command will go to the game, any word is swapped with a tap or the whole line rewritten. If a word isn't in the game's dictionary, the line says so.
-- **Game language by hand** — each game card now has a language picker labelled "Lang": 23 languages plus "Auto". Useful when detection gets it wrong; the choice applies at once, including to the open game.
-- **Japanese and Chinese UI** — settings now offer four languages: Russian, English, Japanese, Chinese. The translation language is still a separate setting, with 19 languages.
-- **Settings in tabs** — "Options" and "Game data": game cards no longer get in the way of settings, and the panel title shows where you are.
+- **TADS** — `.t3` and `.gam`: TADS 3.1.3 interpreter in WebAssembly. Large TADS games with resources open just like Glulx.
+- **Hugo** — `.hex`: Hugo 3.1.06 in WebAssembly; status line, pictures and sound go through the same Glk.
+- **ADRIFT 4** — `.taf`: Scare 1.3.10. Games of versions 3.80–4.00 run, and for ADRIFT 5 the player says plainly that the format is not supported yet instead of showing a blank screen.
+- **Format detection** — by file extension and signature, so a renamed file still opens with the right engine. An engine loads only when needed: the APK does not start five interpreters at once.
 
-Plus fixes across the player — loading and cancelling it, the command line and keyboard, saves, the settings panel.
+Everything from 1.1 is still here: Z-machine (`.z3`–`.z8`, except z6, and `.zblorb`), reverse translation of commands, manual game language, four UI languages, settings in tabs.
 
-It installs over 1.0.x: settings, saves and game data stay in place. The APK and the full changelog are in the release notes.
-
-## Почему он вообще нужен / Why it's needed
-
-На телефоне интерактивные книги обычно упираются в память и в браузерные лимиты: localStorage кончается на ~5 МБ, вкладка падает, сейв не влезает. Здесь хранилище построено иначе — крупные данные уходят в IndexedDB, которая переживает перезагрузку и не задыхается на десятках мегабайт. Сейв большой Glulx-игры не проблема, даже если он весит около 20 МБ.
-
-On a phone, interactive fiction usually hits memory and browser limits: localStorage caps at ~5 MB, the tab crashes, the save won't fit. Storage here is built differently — large data goes to IndexedDB, which survives reloads and doesn't choke on tens of megabytes. A save for a big Glulx game is no problem, even when it is around 20 MB.
-
-## Что уже работает / What works
-
-Движки: Glulx (.gblorb, .blorb, .ulx), Z-machine (.z3–.z8, кроме z6, .zblorb), TADS (.t3, .gam), Hugo (.hex) и ADRIFT 4 (.taf). Движок вынесен в отдельный файл: монолита на HTML больше нет, так что добавлять новые движки будет проще. Загрузка простая: стартовый экран → «Выбрать файл игры» → игра пошла.
-
-Engines: Glulx (.gblorb, .blorb, .ulx), Z-machine (.z3–.z8, except z6, .zblorb), TADS (.t3, .gam), Hugo (.hex) and ADRIFT 4 (.taf). The engine lives in its own file: no more HTML monolith, so adding new engines will be easier. Loading is simple: start screen → "Choose game file" → you're in.
+It installs over 1.1.x: settings, saves and game data stay in place. The APK and the full changelog are in the release notes.
 
 ## Перевод / Translation
 
