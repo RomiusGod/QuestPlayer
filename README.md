@@ -52,9 +52,9 @@ On a phone, interactive fiction usually hits memory and browser limits: localSto
 
 ## Что уже работает / What works
 
-Движки: Glulx (.gblorb, .blorb, .ulx), Z-machine (.z3–.z8, .zblorb), TADS (.t3, .gam), Hugo (.hex) и ADRIFT 4 (.taf). Движок вынесен в отдельный файл: монолита на HTML больше нет, так что добавлять новые движки будет проще. Загрузка простая: стартовый экран → «Выбрать файл игры» → игра пошла.
+Движки: Glulx (.gblorb, .blorb, .ulx), Z-machine (.z3–.z8, кроме z6, .zblorb), TADS (.t3, .gam), Hugo (.hex) и ADRIFT 4 (.taf). Движок вынесен в отдельный файл: монолита на HTML больше нет, так что добавлять новые движки будет проще. Загрузка простая: стартовый экран → «Выбрать файл игры» → игра пошла.
 
-Engines: Glulx (.gblorb, .blorb, .ulx), Z-machine (.z3–.z8, .zblorb), TADS (.t3, .gam), Hugo (.hex) and ADRIFT 4 (.taf). The engine lives in its own file: no more HTML monolith, so adding new engines will be easier. Loading is simple: start screen → "Choose game file" → you're in.
+Engines: Glulx (.gblorb, .blorb, .ulx), Z-machine (.z3–.z8, except z6, .zblorb), TADS (.t3, .gam), Hugo (.hex) and ADRIFT 4 (.taf). The engine lives in its own file: no more HTML monolith, so adding new engines will be easier. Loading is simple: start screen → "Choose game file" → you're in.
 
 ## Перевод / Translation
 
