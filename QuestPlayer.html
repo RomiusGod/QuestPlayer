@@ -723,12 +723,12 @@ body.tq-panel-open #tq-panel { display: block; }
   <p class="tagline">for players by player</p>
   <p class="sub" data-tq="subtitle">Универсальный плеер интерактивных книг</p>
   <div class="row">
-    <label class="pick"><span data-tq="pickGame">Выбрать файл игры</span><input type="file" id="tq-file" accept=".gblorb,.blorb,.ulx,.blb,.zblorb,.z1,.z2,.z3,.z4,.z5,.z6,.z7,.z8"></label>
+    <label class="pick"><span data-tq="pickGame">Выбрать файл игры</span><input type="file" id="tq-file" accept=".gblorb,.blorb,.ulx,.blb,.zblorb,.z1,.z2,.z3,.z4,.z5,.z6,.z7,.z8,.t3,.gam,.hex,.taf"></label>
   </div>
   <div class="row" id="tq-exit-start-row" hidden>
     <button class="tq-exitbtn" id="tq-exit-start" type="button" data-tq="exitApp">Закрыть приложение</button>
   </div>
-  <p class="hint" data-tq-html="startHint">Выберите файл игры: <b>.gblorb</b>, <b>.blorb</b>, <b>.ulx</b>, <b>.blb</b>, <b>.zblorb</b> или <b>.z3</b>–<b>.z8</b>.<br>
+  <p class="hint" data-tq-html="startHint">Выберите файл игры: <b>.gblorb</b>, <b>.blorb</b>, <b>.ulx</b>, <b>.blb</b>, <b>.zblorb</b>, <b>.z3</b>–<b>.z8</b>, TADS — <b>.t3</b>, <b>.gam</b>, Hugo — <b>.hex</b>, ADRIFT 4 — <b>.taf</b>.<br>
   Файл остаётся в телефоне, никуда не отправляется.<br>
   Для перевода нужен интернет.<br><br>
   Переводятся описания. <b>Тап по абзацу</b> — показать оригинал.<br>
@@ -1056,8 +1056,8 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
   function clean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
 
   /* Метка сборки — чтобы видеть, какая версия реально загружена в APK. */
-  var APP_VERSION = '1.1.0';
-  var APP_BUILD = '2026-11-22j';
+  var APP_VERSION = '1.2.0';
+  var APP_BUILD = '2026-12-07c';
 
   /* ---------------------------------------------------------------
      Диагностика ввода: короткий журнал событий клавиатуры.
@@ -1136,7 +1136,7 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
     ru: {
       subtitle: 'Универсальный плеер интерактивных книг',
       pickGame: 'Выбрать файл игры',
-      startHint: 'Выберите файл игры: <b>.gblorb</b>, <b>.blorb</b>, <b>.ulx</b>, <b>.blb</b>, <b>.zblorb</b> или <b>.z3</b>–<b>.z8</b>.<br>' +
+      startHint: 'Выберите файл игры: <b>.gblorb</b>, <b>.blorb</b>, <b>.ulx</b>, <b>.blb</b>, <b>.zblorb</b>, <b>.z3</b>–<b>.z8</b>, TADS — <b>.t3</b>, <b>.gam</b>, Hugo — <b>.hex</b>, ADRIFT 4 — <b>.taf</b>.<br>' +
         'Версии Z-machine с графикой (v6) не поддерживаются.<br>' +
         'Файл остаётся в телефоне, никуда не отправляется.<br>' +
         'Для перевода нужен интернет.<br><br>' +
@@ -1220,17 +1220,19 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
       startFail: 'Не удалось запустить игру: {e}',
       unknownFormat: 'Не понял, что это за файл. Плеер открывает: {list}.',
       formatUnsupported: 'Формат {f} пока не поддерживается: движка для него в плеере нет.',
+      adrift5: 'Эту игру ADRIFT движок не понимает: Scare играет версии 4.00, 3.90 и 3.80, а не ADRIFT 5.',
+      adrift5Hint: 'Возьмите версию игры для ADRIFT 4 (.taf) — игры ADRIFT 5 и файлы .blorb этого движка не открываются.',
       startSlow: 'Запуск занимает слишком много времени. Большая игра может не поместиться в память телефона — попробуйте другой файл или перезапустите приложение.',
       loadFail: 'Не удалось загрузить {name}: {e}',
       loadingGame: 'Запускаю игру...',
       readingFile: 'Читаю файл ({n} МБ)...',
       cancelLoad: 'Отмена',
       loadingHint: 'Большой файл читается дольше. Если игра не открывается — нажмите «Отмена» и выберите другой файл.',
-      notGameFile: 'Это не файл игры: внутри нет ни Z-кода, ни Glulx-игры.',
+      notGameFile: 'Это не файл игры: внутри нет ни Z-кода, ни Glulx-игры, ни игры TADS, Hugo или ADRIFT.',
       notGameFileHint: 'Обычно так бывает, если файл скачался не полностью или это архив/ярлык вместо самой игры. Скачайте игру заново (.z5, .z8, .zblorb или .gblorb) и выберите файл ещё раз.',
       zVersionUnsupported: 'Игра сделана для Z-machine версии {v}, а плеер понимает версии 3, 4, 5 и 8.',
       zVersionHint: 'Версия с графикой (v6) не запустится. Возьмите вариант этой же игры для .z5 или обычный .zblorb — он откроется.',
-      loadHint: 'Плеер открывает .z3–.z8, .zblorb, .gblorb, .blorb, .ulx. Если игра не запустилась, попробуйте другой файл.',
+      loadHint: 'Плеер открывает .z3–.z8, .zblorb, .gblorb, .blorb, .ulx, .t3, .gam, .hex и .taf (ADRIFT 4). Если игра не запустилась, попробуйте другой файл.',
       confirmRestart: 'Перезапустить страницу и выбрать файл заново?',
       pickerSaveTitle: 'Загрузить сохранение', pickerFileTitle: 'Выбрать файл',
       pickerSaveText: 'Выберите файл .sav с телефона', pickerFileText: 'Выберите файл с телефона',
@@ -1259,7 +1261,7 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
     en: {
       subtitle: 'Universal interactive fiction player',
       pickGame: 'Choose a game file',
-      startHint: 'Choose a game file: <b>.gblorb</b>, <b>.blorb</b>, <b>.ulx</b>, <b>.blb</b>, <b>.zblorb</b> or <b>.z3</b>–<b>.z8</b>.<br>' +
+      startHint: 'Choose a game file: <b>.gblorb</b>, <b>.blorb</b>, <b>.ulx</b>, <b>.blb</b>, <b>.zblorb</b> or <b>.z3</b>–<b>.z8</b>, TADS — <b>.t3</b>, <b>.gam</b>, Hugo — <b>.hex</b>, ADRIFT 4 — <b>.taf</b>.<br>' +
         'Z-machine v6 (graphics) games are not supported.<br>' +
         'The file stays on your phone and is never uploaded.<br>' +
         'Translation needs an internet connection.<br><br>' +
@@ -1343,17 +1345,19 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
       startFail: 'Could not start the game: {e}',
       unknownFormat: 'Could not recognise this file. This player opens: {list}.',
       formatUnsupported: 'The {f} format is not supported yet: there is no engine for it in the player.',
+      adrift5: 'The ADRIFT engine cannot run this game: Scare plays versions 4.00, 3.90 and 3.80, not ADRIFT 5.',
+      adrift5Hint: 'Use a version of the game made for ADRIFT 4 (.taf) — ADRIFT 5 games and .blorb files do not open in this engine.',
       startSlow: 'Starting is taking too long. A big game may not fit in the phone memory — try another file or restart the app.',
       loadFail: 'Could not load {name}: {e}',
       loadingGame: 'Starting the game...',
       readingFile: 'Reading file ({n} MB)...',
       cancelLoad: 'Cancel',
       loadingHint: 'A large file takes longer to read. If the game does not open, press “Cancel” and choose another file.',
-      notGameFile: 'This is not a game file: there is no Z-code or Glulx game inside.',
+      notGameFile: 'This is not a game file: there is no Z-code, no Glulx game and no TADS, Hugo or ADRIFT game inside.',
       notGameFileHint: 'This usually means the file was downloaded incompletely, or it is an archive or a shortcut instead of the game itself. Download the game again (.z5, .z8, .zblorb or .gblorb) and pick it once more.',
       zVersionUnsupported: 'This game needs Z-machine version {v}; the player understands versions 3, 4, 5 and 8.',
       zVersionHint: 'The graphics version (v6) will not run. Take the .z5 or the plain .zblorb build of the same game — that one opens.',
-      loadHint: 'The player opens .z3–.z8, .zblorb, .gblorb, .blorb and .ulx. If the game did not start, try another file.',
+      loadHint: 'The player opens .z3–.z8, .zblorb, .gblorb, .blorb, .ulx, .t3, .gam, .hex and .taf (ADRIFT 4). If the game did not start, try another file.',
       confirmRestart: 'Reload the page and choose a game file again?',
       pickerSaveTitle: 'Load a save', pickerFileTitle: 'Choose a file',
       pickerSaveText: 'Choose a .sav file from your phone', pickerFileText: 'Choose a file from your phone',
@@ -1382,7 +1386,7 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
     ja: {
       subtitle: 'ユニバーサル・インタラクティブフィクション・プレイヤー',
       pickGame: 'ゲームファイルを選ぶ',
-      startHint: 'ゲームファイルを選んでください：<b>.gblorb</b>、<b>.blorb</b>、<b>.ulx</b>、<b>.blb</b>、<b>.zblorb</b>、<b>.z3</b>–<b>.z8</b>。<br>' +
+      startHint: 'ゲームファイルを選んでください：<b>.gblorb</b>、<b>.blorb</b>、<b>.ulx</b>、<b>.blb</b>、<b>.zblorb</b>、<b>.z3</b>–<b>.z8</b>、<b>.t3</b>、<b>.gam</b>（TADS）、<b>.hex</b>（Hugo）、<b>.taf</b>（ADRIFT 4）。<br>' +
         'Z-machine v6（グラフィック）のゲームには対応していません。<br>' +
         'ファイルは端末内に残り、どこにも送信されません。<br>' +
         '翻訳にはインターネット接続が必要です。<br><br>' +
@@ -1466,17 +1470,19 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
       startFail: 'ゲームを開始できませんでした：{e}',
       unknownFormat: 'このファイルを認識できませんでした。このプレイヤーが開ける形式：{list}。',
       formatUnsupported: '{f} 形式はまだ対応していません：プレイヤーにそのエンジンがありません。',
+      adrift5: 'この ADRIFT ゲームは実行できません：Scare が対応するのは 4.00／3.90／3.80 で、ADRIFT 5 には対応していません。',
+      adrift5Hint: 'ADRIFT 4 用のファイル（.taf）をお使いください。ADRIFT 5 のゲームや .blorb は開けません。',
       startSlow: '起動に時間がかかりすぎています。大きなゲームは端末のメモリに収まらないことがあります — 別のファイルを試すか、アプリを再起動してください。',
       loadFail: '{name} を読み込めませんでした：{e}',
       loadingGame: 'ゲームを起動しています...',
       readingFile: 'ファイルを読み込んでいます（{n} MB）...',
       cancelLoad: 'キャンセル',
       loadingHint: '大きなファイルは読み込みに時間がかかります。開かないときは「キャンセル」を押して別のファイルを選んでください。',
-      notGameFile: 'これはゲームファイルではありません：中に Z-code も Glulx のゲームもありません。',
+      notGameFile: 'これはゲームファイルではありません：中に Z-code も Glulx のゲームも TADS／Hugo／ADRIFT のゲームもありません。',
       notGameFileHint: 'ファイルが途中までしかダウンロードされていないか、ゲーム本体ではなくアーカイブやショートカットの可能性があります。ゲームをダウンロードし直して（.z5、.z8、.zblorb、.gblorb）、もう一度選んでください。',
       zVersionUnsupported: 'このゲームは Z-machine バージョン {v} 用です。プレイヤーは 3、4、5、8 に対応しています。',
       zVersionHint: 'グラフィック版（v6）は動きません。同じゲームの .z5 か通常の .zblorb を選んでください。',
-      loadHint: 'プレイヤーが開けるのは .z3–.z8、.zblorb、.gblorb、.blorb、.ulx です。起動しないときは別のファイルを試してください。',
+      loadHint: 'プレイヤーが開けるのは .z3–.z8、.zblorb、.gblorb、.blorb、.ulx、.t3、.gam、.hex、.taf（ADRIFT 4）です。起動しないときは別のファイルを試してください。',
       confirmRestart: 'ページを再読み込みして、ゲームファイルを選び直しますか？',
       pickerSaveTitle: 'セーブを読み込む', pickerFileTitle: 'ファイルを選ぶ',
       pickerSaveText: '端末から .sav ファイルを選んでください', pickerFileText: '端末からファイルを選んでください',
@@ -1505,7 +1511,7 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
     zh: {
       subtitle: '通用互动小说播放器',
       pickGame: '选择游戏文件',
-      startHint: '选择游戏文件：<b>.gblorb</b>、<b>.blorb</b>、<b>.ulx</b>、<b>.blb</b>、<b>.zblorb</b> 或 <b>.z3</b>–<b>.z8</b>。<br>' +
+      startHint: '选择游戏文件：<b>.gblorb</b>、<b>.blorb</b>、<b>.ulx</b>、<b>.blb</b>、<b>.zblorb</b>、<b>.z3</b>–<b>.z8</b>、<b>.t3</b>、<b>.gam</b>（TADS）、<b>.hex</b>（Hugo）、<b>.taf</b>（ADRIFT 4）。<br>' +
         '不支持带图形的 Z-machine v6 游戏。<br>' +
         '文件留在手机里，不会发送到任何地方。<br>' +
         '翻译需要网络连接。<br><br>' +
@@ -1589,17 +1595,19 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
       startFail: '无法启动游戏：{e}',
       unknownFormat: '无法识别此文件。此播放器可打开：{list}。',
       formatUnsupported: '尚不支持 {f} 格式：播放器中没有对应引擎。',
+      adrift5: '无法运行这个 ADRIFT 游戏：Scare 支持 4.00、3.90 和 3.80，不支持 ADRIFT 5。',
+      adrift5Hint: '请使用适用于 ADRIFT 4 的文件（.taf）；ADRIFT 5 游戏和 .blorb 文件无法打开。',
       startSlow: '启动时间过长。大型游戏可能放不进手机内存 — 请换一个文件或重启应用。',
       loadFail: '无法加载 {name}：{e}',
       loadingGame: '正在启动游戏...',
       readingFile: '正在读取文件（{n} MB）...',
       cancelLoad: '取消',
       loadingHint: '较大的文件读取时间更长。如果游戏打不开，请按「取消」并选择另一个文件。',
-      notGameFile: '这不是游戏文件：里面既没有 Z-code，也没有 Glulx 游戏。',
+      notGameFile: '这不是游戏文件：里面既没有 Z-code，也没有 Glulx、TADS、Hugo 或 ADRIFT 游戏。',
       notGameFileHint: '通常是文件没有下载完整，或者下载到的是压缩包/快捷方式而不是游戏本身。请重新下载游戏（.z5、.z8、.zblorb 或 .gblorb）后再选择。',
       zVersionUnsupported: '这个游戏需要 Z-machine 版本 {v}，播放器支持版本 3、4、5 和 8。',
       zVersionHint: '图形版（v6）无法运行。请选择同一游戏的 .z5 或普通 .zblorb 版本。',
-      loadHint: '播放器可打开 .z3–.z8、.zblorb、.gblorb、.blorb、.ulx。如果游戏没有启动，请换一个文件。',
+      loadHint: '播放器可打开 .z3–.z8、.zblorb、.gblorb、.blorb、.ulx、.t3、.gam、.hex、.taf（ADRIFT 4）。如果游戏没有启动，请换一个文件。',
       confirmRestart: '重新加载页面并再次选择游戏文件？',
       pickerSaveTitle: '载入存档', pickerFileTitle: '选择文件',
       pickerSaveText: '从手机中选择 .sav 文件', pickerFileText: '从手机中选择文件',
@@ -5642,6 +5650,51 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
       String.fromCharCode(u8[8], u8[9], u8[10], u8[11]) === 'IFZS';
   }
 
+  /* Сейв TADS — свой формат: TADS 2 пишет «TADS2 save», TADS 3 — «T3-state». */
+  function isTadsSave(u8) {
+    if (!u8 || u8.length < 12) return false;
+    var head = '';
+    for (var i = 0; i < 16 && i < u8.length; i++) head += String.fromCharCode(u8[i]);
+    return head.indexOf('TADS2 save') === 0 || head.indexOf('T3-state') === 0;
+  }
+
+  /* ADRIFT: сигнатура в первых байтах файла, байт 10 — версия формата
+     (0x3e = 4.00, 0x37 = 3.90, 0x36 = 3.80). Всё остальное — ADRIFT 5,
+     которого Scare не понимает. */
+  function adriftVersion(u8) {
+    if (!u8 || u8.length < 14) return 0;
+    if (u8[0] !== 0x3c || u8[1] !== 0x42 || u8[2] !== 0x3f || u8[3] !== 0xc9) return 0;
+    if (u8[4] !== 0x6a || u8[5] !== 0x87 || u8[6] !== 0xc2 || u8[7] !== 0xcf) return 0;
+    if (u8[8] !== 0x93 || u8[9] !== 0x45) return 0;
+    if (u8[11] !== 0x61 || u8[12] !== 0x39 || u8[13] !== 0xfa) return 0;
+    if (u8[10] === 0x3e) return 400;
+    if (u8[10] === 0x37) return 390;
+    if (u8[10] === 0x36) return 380;
+    return 0;
+  }
+
+  /* Сейв Hugo — свой формат: «IS» и дата компиляции игры, без байта версии,
+     который есть в начале самой игры (.hex). */
+  function isHugoSave(u8) {
+    if (!u8 || u8.length < 9) return false;
+    return u8[0] === 0x49 && u8[1] === 0x53 && u8[4] === 0x2d && u8[7] === 0x2d;
+  }
+
+  /* Сейв ADRIFT (Scare) — zlib-поток без заголовка-магии. */
+  function isZlib(u8) {
+    return !!u8 && u8.length > 2 && u8[0] === 0x78 &&
+      (u8[1] === 0x01 || u8[1] === 0x5e || u8[1] === 0x9c || u8[1] === 0xda);
+  }
+
+  /* Подходит ли файл в сейвы текущей игры. */
+  function isGameSave(u8) {
+    if (isQuetzal(u8)) return true;
+    if (window.__tqFormat === 'tads') return isTadsSave(u8);
+    if (window.__tqFormat === 'hugo') return isHugoSave(u8);
+    if (window.__tqFormat === 'adrift') return isZlib(u8);
+    return false;
+  }
+
   /* Put a file the user picked straight into the interpreter's virtual
      storage, so the pending restore call can read it immediately. */
   function storePickedFile(usage, gameid, name, u8, dlg) {
@@ -5710,7 +5763,7 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
       var fr = new FileReader();
       fr.onload = function () {
         var u8 = new Uint8Array(fr.result);
-        if (usage === 'save' && !isQuetzal(u8)) {
+        if (usage === 'save' && !isGameSave(u8)) {
           toast(t('notSave'));
           finish(null);
           return;
@@ -5954,6 +6007,10 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
     var origOpen = dlg.open;
 
     dlg.open = function (tosave, usage, gameid, callback) {
+      /* Движки emglken (TADS, Hugo, Scare) не знают подписи VM и зовут
+         Dialog.open без gameid — берём id игры из ядра, иначе файл
+         положат в одну папку, а прочтут из другой. */
+      gameid = gameid || window.__tqGameId || '';
       /* Загрузка сейва по команде Restore: подкладываем выбранный файл и
          сразу отдаём его игре, без диалога выбора. */
       if (!tosave && usage === 'save' && pendingRestoreSave) {
@@ -6515,7 +6572,7 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
     var fr = new FileReader();
     fr.onload = function () {
       var u8 = new Uint8Array(fr.result);
-      if (!isQuetzal(u8)) { toast(t('notSave')); return; }
+      if (!isGameSave(u8)) { toast(t('notSave')); return; }
       var ref = null;
       try { ref = storePickedFile('save', window.__tqGameId, file.name, u8, window.Dialog); } catch (e) { ref = null; }
       if (!ref) { toast(t('readSaveFail')); return; }
@@ -6536,7 +6593,10 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
      в ENGINES ниже: формат без движка распознаётся, но запустить его нельзя. */
   var FORMATS = {
     glulx:    { name: 'Glulx',     ext: ['gblorb', 'blorb', 'ulx', 'blb'] },
-    zmachine: { name: 'Z-machine', ext: ['zblorb', 'z1', 'z2', 'z3', 'z4', 'z5', 'z6', 'z7', 'z8'] }
+    zmachine: { name: 'Z-machine', ext: ['zblorb', 'z1', 'z2', 'z3', 'z4', 'z5', 'z6', 'z7', 'z8'] },
+    tads:     { name: 'TADS',      ext: ['t3', 'gam'] },
+    hugo:     { name: 'Hugo',      ext: ['hex'] },
+    adrift:   { name: 'ADRIFT',    ext: ['taf'] }
   };
 
   var ENGINES = {
@@ -6547,8 +6607,19 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
     zmachine: [
       { id: 'zvm', file: 'engines/zmachine.js', global: 'ZMachineEngine',
         name: 'ZVM', version: '1.1.6' }
+    ],
+    tads: [
+      { id: 'tads', file: 'engines/tads.js', global: 'TadsEngine',
+        name: 'TADS', version: '3.1.3' }
+    ],
+    hugo: [
+      { id: 'hugo', file: 'engines/hugo.js', global: 'HugoEngine',
+        name: 'Hugo', version: '3.1.06' }
+    ],
+    adrift: [
+      { id: 'scare', file: 'engines/scare.js', global: 'ScareEngine',
+        name: 'ADRIFT', version: '1.3.10' }
     ]
-    /* tads3 — позже; формат массива не меняется. */
   };
 
   function formatName(fmt) {
@@ -6626,7 +6697,11 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
           return r.text();
         })
         /* Quixe — классический скрипт, не ESM: исполняем как есть. */
-        .then(function (code) { (0, eval)(code); });
+        .then(function (code) {
+          /* Движку может понадобиться файл рядом с собой (tads.wasm). */
+          window.__tqEngineFile = engineAssetUrl(def.file);
+          (0, eval)(code);
+        });
 
     engineCache[id] = load
       .then(function () {
@@ -6653,6 +6728,11 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
     if (!u8 || u8.length < 16) return null;
     var sig = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
     if (sig === 'Glul') return 'glulx';
+    /* TADS 3 — «T3-image», TADS 2 — «TADS2 bin». */
+    if (sig === 'T3-i' || sig === 'TADS') return 'tads';
+    /* ADRIFT 3.80–4.00 — сигнатура в первых 14 байтах. У Hugo магии нет,
+       поэтому .hex узнаётся только по расширению. */
+    if (adriftVersion(u8)) return 'adrift';
     if (sig !== 'FORM' || String.fromCharCode(u8[8], u8[9], u8[10], u8[11]) !== 'IFRS') return null;
 
     /* Blorb: смотрим, какой исполняемый чанк лежит внутри. */
@@ -6883,6 +6963,7 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
     var fmt = detectFormat(u8, filename || window.__tqGameName || '');
     if (!fmt) { showError(t('unknownFormat', { list: supportedFormatsText() })); return; }
 
+    window.__tqFormat = fmt;
     tqLog('format ' + fmt + ' bytes=' + u8.length);
 
     /* Битый файл и неподдерживаемая версия Z-machine: говорим сразу, до
@@ -6894,6 +6975,13 @@ padding:"inner"+a,content:b,"":"outer"+a},function(c,d){n.fn[d]=function(d,e){va
         showError(t('zVersionUnsupported', { v: zi.version }), t('zVersionHint'));
         return;
       }
+    }
+
+    /* ADRIFT: Scare играет 3.80–4.00; для пятой версии говорим отдельно,
+       иначе она повисла бы на «Запускаю игру...». */
+    if (fmt === 'adrift' && !adriftVersion(u8)) {
+      showError(t('adrift5'), t('adrift5Hint'));
+      return;
     }
 
     var list = ENGINES[fmt];

@@ -52,9 +52,9 @@ On a phone, interactive fiction usually hits memory and browser limits: localSto
 
 ## Что уже работает / What works
 
-Движки: Glulx (.gblorb, .blorb, .ulx) и Z-machine (.z3–.z8, .zblorb). Движок вынесен в отдельный файл: монолита на HTML больше нет, так что добавлять новые движки будет проще. Загрузка простая: стартовый экран → «Выбрать файл игры» → игра пошла.
+Движки: Glulx (.gblorb, .blorb, .ulx), Z-machine (.z3–.z8, .zblorb), TADS (.t3, .gam), Hugo (.hex) и ADRIFT 4 (.taf). Движок вынесен в отдельный файл: монолита на HTML больше нет, так что добавлять новые движки будет проще. Загрузка простая: стартовый экран → «Выбрать файл игры» → игра пошла.
 
-Engines: Glulx (.gblorb, .blorb, .ulx) and Z-machine (.z3–.z8, .zblorb). The engine lives in its own file: no more HTML monolith, so adding new engines will be easier. Loading is simple: start screen → "Choose game file" → you're in.
+Engines: Glulx (.gblorb, .blorb, .ulx), Z-machine (.z3–.z8, .zblorb), TADS (.t3, .gam), Hugo (.hex) and ADRIFT 4 (.taf). The engine lives in its own file: no more HTML monolith, so adding new engines will be easier. Loading is simple: start screen → "Choose game file" → you're in.
 
 ## Перевод / Translation
 
@@ -80,9 +80,15 @@ The panel has two tabs. "Options" — button size (large/compact), toggles for a
 
 ## Другие движки / Other engines
 
-Сейчас поддержаны Glulx и Z-machine. Движки для других форматов — в планах; по мере готовности они появятся в плеере.
+Сейчас поддержаны Glulx, Z-machine, TADS, Hugo и ADRIFT 4. Движки для других форматов — в планах; по мере готовности они появятся в плеере.
 
-Glulx and Z-machine are supported today. Engines for other formats are planned and will arrive as they're ready.
+Glulx, Z-machine, TADS, Hugo and ADRIFT 4 are supported today. Engines for other formats are planned and will arrive as they're ready.
+
+## Лицензии / Licenses
+
+Свой код — MIT. В плеере есть и чужие компоненты, и они остаются под своими лицензиями: Quixe, GlkOte, Glk, Dialog, Blorb, GiDispa и GiLoad (© Andrew Plotkin, MIT), ZVM (© Dannii Willis, MIT), jQuery (MIT), emglken (© Dannii Willis, MIT). Интерпретаторы TADS 3 (© Michael J. Roberts) и Scare для ADRIFT (© Simon Baldwin) — GPL-2.0, поэтому сборка, в которой они есть, распространяется целиком по GPL-2.0: исходники — этот репозиторий и проекты авторов, скрипты сборки движков — `tools/emglken-build/`, полный текст — `licenses/GPL-2.0.txt`. Hugo (© Kent Tessman) — BSD-2-Clause, его текст — `licenses/BSD-2-Clause-hugo.txt`. Полный список компонентов со ссылками — в `LICENSE`.
+
+QuestPlayer's own code is MIT. The player also carries third-party components, each under its own license: Quixe, GlkOte, Glk, Dialog, Blorb, GiDispa and GiLoad (© Andrew Plotkin, MIT), ZVM (© Dannii Willis, MIT), jQuery (MIT), emglken (© Dannii Willis, MIT). The TADS 3 interpreter (© Michael J. Roberts) and the Scare interpreter used for ADRIFT (© Simon Baldwin) are GPL-2.0, so a build that includes either is distributed as a whole under GPL-2.0: source is this repository and the upstream projects, the engine build scripts are in `tools/emglken-build/`, the full text is `licenses/GPL-2.0.txt`. Hugo (© Kent Tessman) is BSD-2-Clause; its text is `licenses/BSD-2-Clause-hugo.txt`. The complete component list with links is in `LICENSE`.
 
 ## Приватность / Privacy
 
@@ -102,7 +108,7 @@ Built by Romius. Broken — turn on the log, export it and send it to **deyatel9
 
 1. Положите рядом `QuestPlayer.html` и папку `engines` — без неё книга не запустится, движок подгружается отдельно.
 2. Откройте страницу через любой локальный сервер: `python -m http.server`, `npx serve` или «Live Server» в редакторе. Просто двойным щелчком по файлу (`file://`) браузер не даст странице загрузить движок.
-3. Выберите книгу: `.gblorb`, `.blorb`, `.ulx`, `.blb` или Z-machine — `.z3`–`.z8`, `.zblorb`.
+3. Выберите книгу: `.gblorb`, `.blorb`, `.ulx`, `.blb`, Z-machine — `.z3`–`.z8`, `.zblorb`, TADS — `.t3`, `.gam`, Hugo — `.hex` или ADRIFT 4 — `.taf`.
 
 Дальше всё как в игре: печатаете или нажимаете кнопки, книга отвечает.
 
@@ -110,7 +116,7 @@ Built by Romius. Broken — turn on the log, export it and send it to **deyatel9
 
 1. Put `QuestPlayer.html` and the `engines` folder side by side — without it the book won't start, the engine is loaded separately.
 2. Open the page through any local server: `python -m http.server`, `npx serve`, or Live Server in your editor. Opening the file directly (`file://`) won't let the page load the engine.
-3. Choose a book: `.gblorb`, `.blorb`, `.ulx`, `.blb` or Z-machine — `.z3`–`.z8`, `.zblorb`.
+3. Choose a book: `.gblorb`, `.blorb`, `.ulx`, `.blb`, Z-machine — `.z3`–`.z8`, `.zblorb`, TADS — `.t3`, `.gam`, Hugo — `.hex`, or ADRIFT 4 — `.taf`.
 
 From there it's just like playing: type or press the buttons, and the book answers.
 
@@ -139,9 +145,15 @@ From there it's just like playing: type or press the buttons, and the book answe
 | `QuestPlayer.html` | Вся страница: разметка, стили, интерфейс, перевод, сейвы, мост / The whole page: markup, styles, UI, translation, saves, bridge |
 | `engines/glulx.js` | Движок Glulx (GlkOte + Quixe + Glk + Dialog + Blorb + GiLoad) / The Glulx engine (GlkOte + Quixe + Glk + Dialog + Blorb + GiLoad) |
 | `engines/zmachine.js` | Движок Z-machine (GlkOte + Glk + Dialog + Blorb + GiDispa + GiLoad + ZVM) / The Z-machine engine (GlkOte + Glk + Dialog + Blorb + GiDispa + GiLoad + ZVM) |
+| `engines/tads.js` | Движок TADS (GlkOte + Dialog + TADS 3.1.3 на WebAssembly) / The TADS engine (GlkOte + Dialog + TADS 3.1.3 in WebAssembly) |
+| `engines/tads.wasm` | Сам интерпретатор TADS; грузится движком рядом с собой / The TADS interpreter binary; loaded by the engine from next to itself |
+| `engines/hugo.js` | Движок Hugo (GlkOte + Dialog + Hugo 3.1.06 на WebAssembly) / The Hugo engine (GlkOte + Dialog + Hugo 3.1.06 in WebAssembly) |
+| `engines/hugo.wasm` | Сам интерпретатор Hugo; грузится движком рядом с собой / The Hugo interpreter binary; loaded by the engine from next to itself |
+| `engines/scare.js` | Движок ADRIFT 4 (GlkOte + Dialog + Scare 1.3.10 на WebAssembly) / The ADRIFT 4 engine (GlkOte + Dialog + Scare 1.3.10 in WebAssembly) |
+| `engines/scare.wasm` | Сам интерпретатор Scare; грузится движком рядом с собой / The Scare interpreter binary; loaded by the engine from next to itself |
 | `engines/README.md` | Как устроен реестр движков и как добавить новый / How the engine registry works and how to add a new one |
 | `android/` | Исходники обёртки: манифест, Java-мост, ресурсы / Wrapper sources: manifest, Java bridge, resources |
-| `LICENSE` | MIT |
+| `LICENSE` | MIT для кода плеера; у встроенных движков свои лицензии (TADS и Scare — GPL-2.0, Hugo — BSD-2-Clause), полный список с ссылками — там же / MIT for the player's code; bundled engines keep their own licenses (TADS and Scare — GPL-2.0, Hugo — BSD-2-Clause), the full list with links is inside |
 
 ---
 
@@ -547,9 +559,9 @@ The rules are simple and predictable:
 
 ## Движки / Engines
 
-В `QuestPlayer.html` нет кода виртуальной машины. Формат определяется по расширению и сигнатуре файла, а движок подгружается из `engines/` только когда он действительно нужен. Сейчас поддержаны Glulx (`engines/glulx.js`) и Z-machine (`engines/zmachine.js`).
+В `QuestPlayer.html` нет кода виртуальной машины. Формат определяется по расширению и сигнатуре файла, а движок подгружается из `engines/` только когда он действительно нужен. Сейчас поддержаны Glulx (`engines/glulx.js`), Z-machine (`engines/zmachine.js`), TADS (`engines/tads.js` + `engines/tads.wasm`), Hugo (`engines/hugo.js` + `engines/hugo.wasm`) и ADRIFT 4 (`engines/scare.js` + `engines/scare.wasm`).
 
-There's no virtual-machine code in `QuestPlayer.html`. The format is detected by file extension and signature, and the engine is loaded from `engines/` only when it's actually needed. Glulx (`engines/glulx.js`) and Z-machine (`engines/zmachine.js`) are supported today.
+There's no virtual-machine code in `QuestPlayer.html`. The format is detected by file extension and signature, and the engine is loaded from `engines/` only when it's actually needed. Glulx (`engines/glulx.js`), Z-machine (`engines/zmachine.js`), TADS (`engines/tads.js` + `engines/tads.wasm`), Hugo (`engines/hugo.js` + `engines/hugo.wasm`) and ADRIFT 4 (`engines/scare.js` + `engines/scare.wasm`) are supported today.
 
 Добавить движок — две строки в реестре: новый файл в `engines/` и запись в `ENGINES`. Подробности — в `engines/README.md`. Фильтр в выборе файла и текст ошибки «не понял, что это за файл» берутся из этого же реестра, так что разметку править не нужно.
 
@@ -559,9 +571,9 @@ Adding an engine is two lines in the registry: a new file in `engines/` and an e
 
 ## Сборка APK / Building the APK
 
-APK — это WebView, который открывает `assets/index.html` и отдаёт странице мост `AndroidBridge`. Минимум — Android 7.0 (API 24), пакет `com.romius.questplayer`, `versionName` — 1.1.0, `versionCode` растёт с каждой сборкой.
+APK — это WebView, который открывает `assets/index.html` и отдаёт странице мост `AndroidBridge`. Минимум — Android 7.0 (API 24), пакет `com.romius.questplayer`, `versionName` — 1.2.0, `versionCode` растёт с каждой сборкой.
 
-The APK is a WebView that opens `assets/index.html` and exposes the `AndroidBridge` to the page. Minimum — Android 7.0 (API 24), package `com.romius.questplayer`, `versionName` 1.1.0, `versionCode` grows with each build.
+The APK is a WebView that opens `assets/index.html` and exposes the `AndroidBridge` to the page. Minimum — Android 7.0 (API 24), package `com.romius.questplayer`, `versionName` 1.2.0, `versionCode` grows with each build.
 
 Мост (все методы — `@JavascriptInterface` в `MainActivity`):
 

@@ -22,5 +22,73 @@ SOFTWARE.
 
 ---
 
-QuestPlayer bundles third-party components under their own licenses:
-Quixe and GlkOte © Andrew Plotkin (MIT), jQuery © jQuery Foundation (MIT).
+Third-party components
+======================
+
+QuestPlayer's own source code is MIT-licensed, as above. The player also
+bundles, links or is built with the components below. Each of them keeps its
+own copyright and license; nothing in this file relicenses them.
+
+| Component | Version | Copyright | License |
+| --- | --- | --- | --- |
+| Quixe | 2.2.6 | © Andrew Plotkin | MIT |
+| GlkOte | 2.3.7 | © Andrew Plotkin | MIT |
+| Glk, Dialog, Blorb, GiDispa, GiLoad | 2.3.7 | © Andrew Plotkin | MIT |
+| ZVM, ZVMDispatch (ifvms.js) | 1.1.6 | © Dannii Willis and the ifvms.js contributors | MIT |
+| jQuery | 1.12.4 | © jQuery Foundation and other contributors | MIT |
+| emglken (build glue for the WebAssembly engines) | 0.7.2 | © Dannii Willis | MIT |
+| Emscripten runtime (inside `engines/tads.js`) | — | © Emscripten authors | MIT / University of Illinois Open Source License |
+| TADS 3 interpreter (inside `engines/tads.wasm` and `engines/tads.js`) | 3.1.3 | © Michael J. Roberts | GPL-2.0 |
+| Scare interpreter, used for ADRIFT (inside `engines/scare.wasm` and `engines/scare.js`) | 1.3.10 | © Simon Baldwin | GPL-2.0 |
+| Hugo interpreter (inside `engines/hugo.wasm` and `engines/hugo.js`) | 3.1.06 | © Kent Tessman | BSD-2-Clause |
+
+Where each component comes from:
+
+- Quixe, GlkOte, Glk, Dialog, Blorb, GiDispa, GiLoad — https://github.com/erkyrath/quixe
+- ifvms.js (ZVM) — https://github.com/curiousdannii/ifvms.js
+- jQuery — https://jquery.org/license/
+- emglken — https://github.com/curiousdannii/emglken
+- Emscripten — https://emscripten.org/
+- TADS — https://github.com/tads-intfic/tads-runner
+- Scare (ADRIFT) — https://github.com/garglk/garglk
+- Hugo — https://github.com/hugoif/hugo-unix
+
+TADS, Scare, GPL-2.0 and binary builds
+--------------------------------------
+
+The TADS 3 interpreter and the Scare interpreter are licensed under GNU GPL
+version 2. A build that includes either of them (`engines/tads.wasm` with
+`engines/tads.js`, or `engines/scare.wasm` with `engines/scare.js`) is therefore
+a combined work distributed under GPL-2.0 as a whole; QuestPlayer's own code
+stays available under the MIT terms above. The complete corresponding source is
+this repository plus the upstream projects listed above, and the scripts that
+turn them into the engine files are in `tools/emglken-build/`. The full GPL-2.0
+text is in `licenses/GPL-2.0.txt`.
+
+The Hugo interpreter is BSD-2-Clause; its full text is in
+`licenses/BSD-2-Clause-hugo.txt`.
+
+Builds that contain only `engines/glulx.js` and `engines/zmachine.js` have no
+GPL component and are distributed under the MIT terms above.
+
+---
+
+Компоненты третьих сторон
+=========================
+
+Собственный код QuestPlayer распространяется по MIT (текст выше). В плеере
+также используются компоненты, перечисленные в таблице: у каждого свои автор и
+лицензия, и этот файл их не перелицензирует.
+
+Интерпретаторы TADS 3 и Scare (ADRIFT) — под GNU GPL версии 2. Поэтому сборка,
+в которой они есть (`engines/tads.wasm` с `engines/tads.js` или
+`engines/scare.wasm` с `engines/scare.js`), распространяется целиком по GPL-2.0;
+собственный код плеера при этом остаётся доступен по MIT. Полные исходники —
+этот репозиторий и проекты по ссылкам выше, скрипты сборки — в
+`tools/emglken-build/`, полный текст GPL-2.0 — в `licenses/GPL-2.0.txt`.
+
+Интерпретатор Hugo — под BSD-2-Clause, его текст — в
+`licenses/BSD-2-Clause-hugo.txt`.
+
+Сборки только с `engines/glulx.js` и `engines/zmachine.js` GPL-компонентов не
+содержат и распространяются по MIT.
